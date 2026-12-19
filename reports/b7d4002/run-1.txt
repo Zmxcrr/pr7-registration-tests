@@ -1,0 +1,26 @@
+
+> test
+> playwright test
+
+
+Running 13 tests using 2 workers
+
+(node:39436) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:59740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\registration.spec.ts:56:1 › JS-TC-01 Регистрация и вход в созданную учётную запись (2.9s)
+  ok  3 tests\registration.spec.ts:78:1 › JS-TC-03 Исправление адреса без @ (1.6s)
+  ok  4 tests\registration.spec.ts:97:3 › JS-TC-04 Обязательное поле email (1.4s)
+  ok  5 tests\registration.spec.ts:97:3 › JS-TC-05 Обязательное поле password (1.6s)
+  ok  6 tests\registration.spec.ts:97:3 › JS-TC-06 Обязательное поле repeat (1.6s)
+  ok  2 tests\registration.spec.ts:67:1 › JS-TC-02 Повторная регистрация с занятым адресом (9.1s)
+  ok  8 tests\registration.spec.ts:108:1 › JS-TC-08 Контрольный вопрос обязателен (1.9s)
+  ok  7 tests\registration.spec.ts:97:3 › JS-TC-07 Обязательное поле answer (2.0s)
+  ok 10 tests\registration.spec.ts:129:1 › JS-TC-10 Четыре символа короче минимума (1.6s)
+  ok  9 tests\registration.spec.ts:116:1 › JS-TC-09 Исправление несовпадающего подтверждения (1.8s)
+  ok 11 tests\registration.spec.ts:138:3 › JS-TC-11 Регистрация с длиной пароля 5 (1.9s)
+  ok 12 tests\registration.spec.ts:138:3 › JS-TC-12 Регистрация с длиной пароля 40 (2.0s)
+  ok 13 tests\registration.spec.ts:144:1 › JS-TC-13 Попытка ввода 41-го символа (1.5s)
+
+  13 passed (17.5s)

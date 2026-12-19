@@ -1,0 +1,10 @@
+{
+  "run": 1,
+  "commit": "b7d400249515715f865014fc6b7c7152c2777726",
+  "command": "npm test",
+  "start": "2026-12-19T05:32:55.0285093+03:00",
+  "end": "2026-12-19T05:33:13.9241087+03:00",
+  "exitCode": 0,
+  "before": "c204347a1aa5dc0d044ad171378385373ceea2d0cd101811ea97812b55c07c06 bkimminich/juice-shop:v20.5.0 2026-12-19T02:14:02.682376283Z 0",
+  "after": "c204347a1aa5dc0d044ad171378385373ceea2d0cd101811ea97812b55c07c06 bkimminich/juice-shop:v20.5.0 2026-12-19T02:14:02.682376283Z 0"
+}
