@@ -1,0 +1,53 @@
+name: Registration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium --only-shell
+
+      - name: Start Juice Shop
+        run: |
+          docker compose up -d
+          curl -fsS --retry 40 --retry-delay 2 --retry-all-errors --max-time 5 http://127.0.0.1:3000/ -o /dev/null
+
+      - name: Run registration tests (1/2)
+        id: first
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/run-1
+        run: npm test
+
+      - name: Run registration tests (2/2)
+        if: ${{ !cancelled() && (steps.first.outcome == 'success' || steps.first.outcome == 'failure') }}
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/run-2
+        run: npm test
+
+      - name: Save Playwright reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-reports
+          path: playwright-report/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Stop Juice Shop
+        if: always()
+        run: docker compose down
